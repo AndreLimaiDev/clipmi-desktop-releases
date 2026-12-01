@@ -64,6 +64,10 @@ p { line-height: 1.6; color: var(--body); }
 .steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft);
   color: var(--accent); display: grid; place-items: center; font-weight: 800; }
 .steps b, .lead b { color: var(--text); }
+.steps.compact { gap: 9px; }
+.steps.compact li { font-size: 16px; grid-template-columns: 34px 1fr; gap: 12px; }
+.steps.compact li::before { width: 34px; height: 34px; border-radius: 10px; }
+.sub { color: var(--muted); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 18px 0 2px; }
 .tip { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
   color: var(--body); line-height: 1.55; font-size: 15px; }
 .tip strong { color: var(--warn); }
@@ -265,21 +269,57 @@ table.req th { color: var(--muted); font-weight: 600; font-size: 14px; }
 <!-- ============ iPHONE ============ -->
 <section class="slide" data-id="iphone-1" data-section="iPhone / iPad">
   <div class="wrap">
-    <div class="kicker">iPhone / iPad · 1 dari 3</div>
+    <div class="kicker">iPhone / iPad · 1 dari 4</div>
     <h2>ClipMI dipasang lewat SideStore</h2>
     <p class="lead">ClipMI belum ada di App Store. Di iPhone ia dipasang lewat aplikasi <b>SideStore</b>.</p>
     <ol class="steps">
       <li><span><b>Pemasangan SideStore pertama kali butuh komputer.</b> Minta bantuan koordinator tim untuk langkah ini (sekali saja).</span></li>
-      <li><span>Setelah SideStore terpasang di iPhone, lanjut ke slide berikutnya; sisanya bisa dari iPhone sendiri.</span></li>
+      <li><span>Siapkan pengaturan iPhone di slide berikutnya, lalu tambahkan sumber ClipMI; sisanya bisa dari iPhone sendiri.</span></li>
     </ol>
     <div class="tip"><strong>Butuh:</strong> iOS 16 ke atas, Apple ID (gratis), dan iPhone/iPad yang sama dengan yang dipakai saat memasang SideStore.</div>
   </div>
 </section>
 
+<section class="slide" data-id="iphone-pengaturan" data-section="iPhone / iPad">
+  <div class="wrap"><div class="grid">
+    <div>
+      <div class="kicker">iPhone / iPad · 2 dari 4</div>
+      <h2>Pengaturan iPhone</h2>
+      <div class="sub">Sebelum memasang SideStore</div>
+      <ol class="steps compact">
+        <li><span><b>Kode sandi (passcode) aktif</b>: Pengaturan › Face ID &amp; Kode Sandi.</span></li>
+        <li><span><b>iOS 16 ke atas</b>: cek di Pengaturan › Umum › Mengenai › Versi iOS.</span></li>
+        <li><span><b>Tanggal &amp; waktu otomatis</b>: Pengaturan › Umum › Tanggal &amp; Waktu › nyalakan <b>Atur Secara Otomatis</b>.</span></li>
+        <li><span>Saat disambungkan kabel ke komputer, ketuk <span class="btnlike">Percayai</span> lalu masukkan kode sandi.</span></li>
+      </ol>
+      <div class="sub">Setelah SideStore terpasang</div>
+      <ol class="steps compact" style="counter-reset:s 4">
+        <li><span>Pengaturan › Umum › <b>VPN &amp; Manajemen Perangkat</b> › ketuk email Apple ID › <span class="btnlike">Percayai</span>.</span></li>
+        <li><span><b>Mode Pengembang</b>: Pengaturan › Privasi &amp; Keamanan › Mode Pengembang › nyalakan › <b>Mulai Ulang</b>. Setelah menyala lagi, ketuk <span class="btnlike">Nyalakan</span> dan masukkan kode sandi.</span></li>
+        <li><span><b>Aplikasi VPN lokal</b> yang diminta SideStore (<b>StosVPN</b> atau <b>LocalDevVPN</b>, gratis di App Store): izinkan konfigurasi VPN, lalu nyalakan sebelum Install atau Refresh di SideStore.</span></li>
+        <li><span><b>Refresh Aplikasi di Latar</b> (Background App Refresh): Pengaturan › Umum › nyalakan, juga untuk <b>SideStore</b>.</span></li>
+        <li><span>Matikan <b>Hapus App yang Tidak Digunakan</b> (Offload Unused Apps): Pengaturan › App Store.</span></li>
+        <li><span>Setelah ClipMI terpasang: Pengaturan › ClipMI › <b>Foto</b> › <b>Akses Penuh</b>, dan <b>Notifikasi</b> › izinkan.</span></li>
+      </ol>
+      <div class="tip"><strong>Mode Pengembang tidak ada di menu?</strong> Menu itu baru muncul setelah SideStore terpasang. Pasang dulu, lalu kembali ke sini.</div>
+    </div>
+    <div class="phone"><div class="scr">
+      <h4>Privasi &amp; Keamanan</h4>
+      <p>Mode Pengembang</p>
+      <div class="tg">Mode Pengembang <span class="sw"></span></div>
+      <p style="margin-top:14px">Menyalakan Mode Pengembang perlu memulai ulang iPhone.</p>
+      <h4 style="margin-top:22px">VPN &amp; Manajemen Perangkat</h4>
+      <p>App Pengembang</p>
+      <div class="tg" style="outline:0;justify-content:flex-start;gap:10px">👤 email Apple ID-mu</div>
+      <p style="margin-top:10px;color:#0B57D0;font-weight:600">Percayai "email Apple ID-mu"</p>
+    </div></div>
+  </div></div>
+</section>
+
 <section class="slide" data-id="iphone-2" data-section="iPhone / iPad">
   <div class="wrap"><div class="grid">
     <div>
-      <div class="kicker">iPhone / iPad · 2 dari 3</div>
+      <div class="kicker">iPhone / iPad · 3 dari 4</div>
       <h2>Tambahkan sumber ClipMI</h2>
       <ol class="steps">
         <li><span>Buka <b>SideStore</b>, ketuk tab <b>Sources</b>, lalu tombol <span class="btnlike">+</span>.</span></li>
@@ -301,7 +341,7 @@ table.req th { color: var(--muted); font-weight: 600; font-size: 14px; }
 
 <section class="slide" data-id="iphone-3" data-section="iPhone / iPad">
   <div class="wrap">
-    <div class="kicker">iPhone / iPad · 3 dari 3</div>
+    <div class="kicker">iPhone / iPad · 4 dari 4</div>
     <h2>Rutin: refresh setiap 7 hari</h2>
     <ol class="steps">
       <li><span>Aplikasi dari SideStore perlu <b>diperbarui tanda tangannya tiap 7 hari</b>. Buka SideStore dan ketuk <span class="btnlike">Refresh All</span> seminggu sekali (SideStore juga bisa melakukannya sendiri di latar).</span></li>
